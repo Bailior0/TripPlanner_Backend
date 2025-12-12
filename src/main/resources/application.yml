@@ -1,0 +1,33 @@
+server:
+  port: 8080
+  address: 0.0.0.0
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/tripdb
+    driver-class-name: org.postgresql.Driver
+    username: postgres
+    password: 1115332
+
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      idle-timeout: 10000
+      connection-timeout: 20000
+      max-lifetime: 1800000
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+firebase:
+  serviceAccountPath: ./firebase-service-account.json
+
+logging:
+  level:
+    root: INFO
+    hu.bme.onlab.tripplanner: DEBUG
